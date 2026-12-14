@@ -64,7 +64,7 @@ jobs:
         with:
           name: daily-app-${{ steps.release_info.outputs.tag_name }}-dmg
           path: src-tauri/target/release/bundle/dmg/*.dmg
-          retention-days: 90
+          retention-days: 7
           compression-level: 0
 
       - name: Upload App Bundle
@@ -72,7 +72,7 @@ jobs:
         with:
           name: daily-app-${{ steps.release_info.outputs.tag_name }}-app
           path: src-tauri/target/release/bundle/macos/*.app
-          retention-days: 90
+          retention-days: 7
           compression-level: 6
 
       - name: Create Release (if workflow_dispatch)
@@ -232,4 +232,4 @@ jobs:
         with:
           name: daily-app-${{ github.ref_name }}-intel-dmg
           path: src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
-          retention-days: 90
+          retention-days: 7
